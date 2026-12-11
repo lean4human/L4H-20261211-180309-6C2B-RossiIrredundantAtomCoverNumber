@@ -24,6 +24,30 @@
           "value": "用面下方各排列的切集计算有限和，确定覆盖每个面下方全体原子所需的最少不可约生成集数。"
         }
       },
+      "review": {
+        "boundary_cases": "The bottom has zero atoms and cover size zero. Vertices and edges each have cover size one. Zeroth powers count the empty tuple, and the sum over lengths is empty when the atom count is zero.",
+        "correspondence": {
+          "conclusion": "The displayed finite expression belongs to the set of attainable cover sizes and is at most every attainable size.",
+          "correspondence": "The deletion rule counts the minimal generators. The signed sum detects covering tuples, and the first attainable tuple length is the minimum size of a family after discarding repeated entries.",
+          "definitions": "Permutations encode atoms, proper cumulative cut chains encode nonempty faces, and an added bottom is the empty face. Common cuts encode a nonempty join and the bottom is the empty join.",
+          "hypotheses": "The label count is a natural number at least three. A nonbottom face is constrained to a chain of nonempty proper cuts. Each cover member is an inclusion-minimal generating set for that same face.",
+          "reviewer": "site-review-Wexk1dzCPcdVLqKDBW5ibMqGNRg5wjP6VBX5ojfHggM",
+          "scope": "The question concerns the type A face lattice. The paper’s low-rank cases determine the boundary values, and the original rank-at-least-two range is fully included.",
+          "source_statement": "Rossi asks how many inclusion-minimal generating sets are needed to cover all atoms below the chosen face, in the second question of item four on page twenty-six."
+        },
+        "dependencies": "Use Rossi’s cut and join model, the construction of generating pairs and the low-rank classification, followed by the finite deletion test and inclusion and exclusion for ordered tuples.",
+        "domains": "Natural numbers index labels, tuple lengths and cover sizes. Permutations, cut chains, subsets and covering families are finite. The signed inclusion and exclusion sum is evaluated in integers.",
+        "evidence": {
+          "audit_sha256": "4aa6d5a449a0c0ab70800754f49d172791f479930f3a3afe831bfb2825f65518",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6a5219258bd9c2d5a55c2bb4f6ca2551ad3b949a2a2c97c8730c90a1487fdb4"
+        },
+        "nonvacuity": "Vertices have a singleton generator. At positive rank, every atom lies in a generating pair obtained by blockwise reversal, which bounds the cover size by the atom count. The bottom has the empty cover.",
+        "preparer": "site-publication-cf888408ffe62180061070390ea484c1ee0a4741",
+        "reviewer": "site-review-Wexk1dzCPcdVLqKDBW5ibMqGNRg5wjP6VBX5ojfHggM",
+        "source_sha256": "237be9e005481f00b8840427e73ad7c8156c35dcded775ce73f3d701f1a3088a",
+        "target_digest": "51a470cce90297340825eed1f14c101aec386eb940b119246de83861aa7e346c"
+      },
       "source": {
         "authors": [
           "Giovanni Rossi"
@@ -34,7 +58,7 @@
         "revision": "cf888408ffe62180061070390ea484c1ee0a4741",
         "sha256": "237be9e005481f00b8840427e73ad7c8156c35dcded775ce73f3d701f1a3088a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "51a470cce90297340825eed1f14c101aec386eb940b119246de83861aa7e346c"
     }
   }

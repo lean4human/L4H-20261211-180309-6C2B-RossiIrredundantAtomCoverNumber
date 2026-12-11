@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 3$ and $x\\in L_n$. The elements of $L_n$ are the ordered set partitions of $[n]=\\{1,\\ldots,n\\}$ ordered by merging adjacent blocks, together with an added bottom element $\\bot$. Write $C(x)$ for the chain of nonempty proper cumulative unions of blocks of a face other than $\\bot$.",
+      "id": "face-domain",
+      "lean_fragment": "    ∀ (n : ℕ), 3 ≤ n →\n    let Cuts := Finset (Finset (Fin n))\n    let Atom := Equiv.Perm (Fin n)\n    let flag : Atom → Cuts := fun p =>\n      ((Finset.range n).erase 0).image fun i =>\n        ((Finset.univ : Finset (Fin n)).filter fun j => j.val < i).image fun j => p j\n    ∀ (x : Option Cuts),\n      (∀ C, x = some C →\n        (∀ c ∈ C, 0 < c.card ∧ c.card < n) ∧\n        (∀ c ∈ C, ∀ d ∈ C, c ⊆ d ∨ d ⊆ c)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An atom is a permutation, viewed as a partition into singleton blocks, and its cut set consists of its nonempty proper prefixes as sets. Write $\\operatorname{At}(x)$ for the atoms below $x$. A permutation is below a face other than $\\bot$ exactly when its cut set contains $C(x)$. No atom lies below $\\bot$.",
+      "id": "atoms-below",
+      "lean_fragment": "    let Atom := Equiv.Perm (Fin n)\n    let flag : Atom → Cuts := fun p =>\n      ((Finset.range n).erase 0).image fun i =>\n        ((Finset.univ : Finset (Fin n)).filter fun j => j.val < i).image fun j => p j\n    ∀ (x : Option Cuts),\n      (∀ C, x = some C →\n        (∀ c ∈ C, 0 < c.card ∧ c.card < n) ∧\n        (∀ c ∈ C, ∀ d ∈ C, c ⊆ d ∨ d ⊆ c)) →\n      let atoms : Finset Atom :=\n        match x with\n        | none => ∅\n        | some C => Finset.univ.filter fun p => C ⊆ flag p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty set of atoms, the cut set of its join is the intersection of their cut sets. A set of atoms is an irredundant generating set for $x$ if it joins to $x$ and every proper subset has join strictly below $x$.",
+      "id": "joins-and-irredundancy",
+      "lean_fragment": "      let generates : Finset Atom → Prop := fun A =>\n        match x with\n        | none => A = ∅\n        | some C =>\n          A.Nonempty ∧ ∀ c : Finset (Fin n), c ∈ C ↔ ∀ p ∈ A, c ∈ flag p\n      let irredundant : Finset Atom → Prop := fun A =>\n        A ⊆ atoms ∧ generates A ∧\n          ∀ B : Finset Atom, B ⊂ A → ¬ generates B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each face $x$ of the type A permutohedron, determine the least number of inclusion-minimal sets of atoms generating $x$ whose union is $\\operatorname{At}(x)$. The covering sets may overlap. The empty family covers the empty set.",
+      "id": "covering-families",
+      "lean_fragment": "      let covers : Finset (Finset Atom) → Prop := fun F =>\n        (∀ A ∈ F, irredundant A) ∧ ∀ p ∈ atoms, ∃ A ∈ F, p ∈ A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $T\\subseteq\\operatorname{At}(x)$, compute $g_x(T)$ by counting the subsets $A\\subseteq T$ that pass two tests. The join of $A$ is $x$, and deleting any single atom from $A$ changes that join. These tests use the intersection of the permutation cut sets for a nonempty $A$ and the bottom element for an empty $A$.",
+      "id": "generator-count",
+      "lean_fragment": "      let generatorCount : Finset Atom → ℕ := fun T =>\n        (T.powerset.filter fun A =>\n          generates A ∧ ∀ p ∈ A, ¬ generates (A.erase p)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $s=|\\operatorname{At}(x)|$. For $k\\ge 0$, set\n$$\nW_x(k)=\\sum_{T\\subseteq\\operatorname{At}(x)}(-1)^{s-|T|}g_x(T)^k .\n$$",
+      "id": "signed-cover-count",
+      "lean_fragment": "      let orderedCoverCount : ℕ → ℤ := fun k =>\n        atoms.powerset.sum fun T =>\n          (-1 : ℤ) ^ (atoms.card - T.card) * (generatorCount T : ℤ) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Establish that the requested least number is\n$$\n\\sum_{k=0}^{s-1}\\mathbf{1}_{\\{W_x(k)=0\\}} .\n$$\nThe sum is empty when $s=0$, and a zeroth power is one.",
+      "id": "least-cover-number",
+      "lean_fragment": "      let answer : ℕ :=\n        (Finset.range atoms.card).sum fun k =>\n          if orderedCoverCount k = 0 then 1 else 0\n      IsLeast { k : ℕ | ∃ F : Finset (Finset Atom), covers F ∧ F.card = k } answer",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf888408ffe62180061070390ea484c1ee0a4741",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition gives an explicit finite inclusion and exclusion evaluation of the minimum cover size from the permutation cuts and asks for a proof that the value is attained and least.",
+      "credit": "Giovanni Rossi posed the covering question as the second question of item four in the open problems of his permutohedron paper. His cut representation, join rule and definition of irredundancy specify the objects being covered.",
+      "motivation": "The realizable sizes of individual irredundant atom sets leave open how many such sets are needed to cover all the atoms below a face.",
+      "statement": "For each face $x$ of the type A permutohedron, determine the least number of inclusion-minimal sets of atoms generating $x$ whose union is $\\operatorname{At}(x)$. The covering sets may overlap. The empty family covers the empty set.\n\nFor each $T\\subseteq\\operatorname{At}(x)$, compute $g_x(T)$ by counting the subsets $A\\subseteq T$ that pass two tests. The join of $A$ is $x$, and deleting any single atom from $A$ changes that join. These tests use the intersection of the permutation cut sets for a nonempty $A$ and the bottom element for an empty $A$. Put $s=|\\operatorname{At}(x)|$. For $k\\ge 0$, set\n$$\nW_x(k)=\\sum_{T\\subseteq\\operatorname{At}(x)}(-1)^{s-|T|}g_x(T)^k .\n$$\nEstablish that the requested least number is\n$$\n\\sum_{k=0}^{s-1}\\mathbf{1}_{\\{W_x(k)=0\\}} .\n$$\nThe sum is empty when $s=0$, and a zeroth power is one.",
+      "title": "Minimum covers by irredundant atom generators of permutohedron faces"
+    },
+    "zh": {
+      "contribution": "冻结命题用排列切集和有限容斥和给出覆盖数的精确求值，并要求证明所得自然数能由覆盖族达到且不超过任何覆盖族的基数。",
+      "credit": "Giovanni Rossi 在置换多面体论文的开放问题第四项次问提出覆盖问题。原文的切集模型、格并规则和不可约性定义确定了所涉及的数学对象。",
+      "motivation": "单个不可约生成集的可实现大小只是面格的一项信息。覆盖问题还要确定多少个这类生成集才能共同包含给定面下方的全部原子。",
+      "statement": "对 A 型置换多面体的每个面 $x$，求最少需要多少个按包含关系极小的原子生成集，才能使这些集合的并集等于 $\\operatorname{At}(x)$。覆盖所用的生成集可以相交。空集族覆盖空集。\n\n对每个 $T\\subseteq\\operatorname{At}(x)$，将满足下列两个条件的子集 $A\\subseteq T$ 的个数记为 $g_x(T)$。集合 $A$ 的格并等于 $x$，并且从 $A$ 中删去任一原子都会改变格并。检验格并时，对非空的 $A$ 取排列切集的交，对空的 $A$ 取底元。记 $s=|\\operatorname{At}(x)|$。对 $k\\ge 0$，令\n$$\nW_x(k)=\\sum_{T\\subseteq\\operatorname{At}(x)}(-1)^{s-|T|}g_x(T)^k .\n$$\n证明所求的最少个数为\n$$\n\\sum_{k=0}^{s-1}\\mathbf{1}_{\\{W_x(k)=0\\}} .\n$$\n当 $s=0$ 时上式为空和。零次幂取一。",
+      "title": "置换多面体各面下方原子的最少不可约生成集覆盖"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-180309-6C2B-RossiIrredundantAtomCoverNumber",
+  "review_scope": {
+    "boundary_cases": "The bottom has zero atoms and cover size zero. Vertices and edges each have cover size one. Zeroth powers count the empty tuple, and the sum over lengths is empty when the atom count is zero.",
+    "correspondence": {
+      "conclusion": "The displayed finite expression belongs to the set of attainable cover sizes and is at most every attainable size.",
+      "correspondence": "The deletion rule counts the minimal generators. The signed sum detects covering tuples, and the first attainable tuple length is the minimum size of a family after discarding repeated entries.",
+      "definitions": "Permutations encode atoms, proper cumulative cut chains encode nonempty faces, and an added bottom is the empty face. Common cuts encode a nonempty join and the bottom is the empty join.",
+      "hypotheses": "The label count is a natural number at least three. A nonbottom face is constrained to a chain of nonempty proper cuts. Each cover member is an inclusion-minimal generating set for that same face.",
+      "reviewer": "site-review-Wexk1dzCPcdVLqKDBW5ibMqGNRg5wjP6VBX5ojfHggM",
+      "scope": "The question concerns the type A face lattice. The paper’s low-rank cases determine the boundary values, and the original rank-at-least-two range is fully included.",
+      "source_statement": "Rossi asks how many inclusion-minimal generating sets are needed to cover all atoms below the chosen face, in the second question of item four on page twenty-six."
+    },
+    "dependencies": "Use Rossi’s cut and join model, the construction of generating pairs and the low-rank classification, followed by the finite deletion test and inclusion and exclusion for ordered tuples.",
+    "domains": "Natural numbers index labels, tuple lengths and cover sizes. Permutations, cut chains, subsets and covering families are finite. The signed inclusion and exclusion sum is evaluated in integers.",
+    "nonvacuity": "Vertices have a singleton generator. At positive rank, every atom lies in a generating pair obtained by blockwise reversal, which bounds the cover size by the atom count. The bottom has the empty cover.",
+    "preparer": "site-publication-cf888408ffe62180061070390ea484c1ee0a4741",
+    "reviewer": "site-review-Wexk1dzCPcdVLqKDBW5ibMqGNRg5wjP6VBX5ojfHggM",
+    "source_sha256": "237be9e005481f00b8840427e73ad7c8156c35dcded775ce73f3d701f1a3088a",
+    "target_digest": "51a470cce90297340825eed1f14c101aec386eb940b119246de83861aa7e346c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giovanni Rossi"
+    ],
+    "locator": "Page twenty-six, Section Ten dot Three, item four, second question.",
+    "path": "README.md",
+    "prior_credit": "Giovanni Rossi posed the covering question and defined irredundant sets of atoms generating a face.",
+    "revision": "cf888408ffe62180061070390ea484c1ee0a4741",
+    "sha256": "237be9e005481f00b8840427e73ad7c8156c35dcded775ce73f3d701f1a3088a"
+  },
+  "source_digest": "237be9e005481f00b8840427e73ad7c8156c35dcded775ce73f3d701f1a3088a",
+  "sources": {
+    "README.md": {
+      "sha256": "237be9e005481f00b8840427e73ad7c8156c35dcded775ce73f3d701f1a3088a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ), 3 ≤ n →\n    let Cuts := Finset (Finset (Fin n))\n    let Atom := Equiv.Perm (Fin n)\n    let flag : Atom → Cuts := fun p =>\n      ((Finset.range n).erase 0).image fun i =>\n        ((Finset.univ : Finset (Fin n)).filter fun j => j.val < i).image fun j => p j\n    ∀ (x : Option Cuts),\n      (∀ C, x = some C →\n        (∀ c ∈ C, 0 < c.card ∧ c.card < n) ∧\n        (∀ c ∈ C, ∀ d ∈ C, c ⊆ d ∨ d ⊆ c)) →\n      let atoms : Finset Atom :=\n        match x with\n        | none => ∅\n        | some C => Finset.univ.filter fun p => C ⊆ flag p\n      let generates : Finset Atom → Prop := fun A =>\n        match x with\n        | none => A = ∅\n        | some C =>\n          A.Nonempty ∧ ∀ c : Finset (Fin n), c ∈ C ↔ ∀ p ∈ A, c ∈ flag p\n      let irredundant : Finset Atom → Prop := fun A =>\n        A ⊆ atoms ∧ generates A ∧\n          ∀ B : Finset Atom, B ⊂ A → ¬ generates B\n      let covers : Finset (Finset Atom) → Prop := fun F =>\n        (∀ A ∈ F, irredundant A) ∧ ∀ p ∈ atoms, ∃ A ∈ F, p ∈ A\n      let generatorCount : Finset Atom → ℕ := fun T =>\n        (T.powerset.filter fun A =>\n          generates A ∧ ∀ p ∈ A, ¬ generates (A.erase p)).card\n      let orderedCoverCount : ℕ → ℤ := fun k =>\n        atoms.powerset.sum fun T =>\n          (-1 : ℤ) ^ (atoms.card - T.card) * (generatorCount T : ℤ) ^ k\n      let answer : ℕ :=\n        (Finset.range atoms.card).sum fun k =>\n          if orderedCoverCount k = 0 then 1 else 0\n      IsLeast { k : ℕ | ∃ F : Finset (Finset Atom), covers F ∧ F.card = k } answer\n",
+    "state": "preparing",
+    "target_digest": "51a470cce90297340825eed1f14c101aec386eb940b119246de83861aa7e346c"
+  },
+  "target_id": "proposition"
+}

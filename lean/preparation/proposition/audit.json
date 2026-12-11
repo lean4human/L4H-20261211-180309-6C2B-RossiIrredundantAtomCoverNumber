@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty chain represents the one-block top face. The absent chain represents the bottom face and satisfies the chain condition.",
+      "clause": "face-domain",
+      "conclusion": "Every admissible chain describes a face via successive differences between cuts and the two endpoint sets.",
+      "definitions": "An ordered partition is encoded by the chain of its cumulative cuts. The option type adjoins the empty face separately.",
+      "dependencies": "Rossi’s standing convention in Section Two, Definition Two dot One, Proposition Two dot Two and Definition Two dot Three establish the domain.",
+      "hypotheses": "Each cut must have positive cardinality strictly below the number of labels, and every two cuts must be comparable by inclusion.",
+      "nonvacuity": "The top and bottom supply distinct admissible cases for every label count, and singleton-block partitions supply vertices.",
+      "quantifiers": "The statement ranges over every natural label count at least three and every face for that count.",
+      "scope_and_credit": "Giovanni Rossi defines this face lattice. The registration includes the low-rank boundary faces alongside the rank-at-least-two range of the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom atom set is empty. The top has every permutation below it, and a vertex has only its own permutation.",
+      "clause": "atoms-below",
+      "conclusion": "The filter gives the whole set of atoms below the face, with containment in the direction specified by reverse inclusion of cut sets.",
+      "definitions": "The flag collects sets of entries in the nonempty proper prefixes. The labels used in the code are indexed from zero.",
+      "dependencies": "Rossi’s Proposition Two dot Two and Lemma Two dot Five identify the order direction and the permutation atoms.",
+      "hypotheses": "For a face represented by a chain, each cut of the face must be present in the permutation flag for that permutation to be selected.",
+      "nonvacuity": "A cut chain extends to a permutation flag by choosing an ordering inside each of its blocks, so every nonbottom face has an atom.",
+      "quantifiers": "For each face and every permutation of its labels, the atom filter tests whether that permutation lies below the face.",
+      "scope_and_credit": "The atom set follows Rossi’s definition in Section Five dot One. The index shift is the Lean encoding of the same labeled object.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is the sole generating set at the bottom, and its minimality check over strict subsets holds vacuously.",
+      "clause": "joins-and-irredundancy",
+      "conclusion": "A strict subset must fail to generate the same face. By join monotonicity its join is then strictly below that face.",
+      "definitions": "The join of a nonempty atom set is given by its common cuts. The empty atom set generates the added bottom.",
+      "dependencies": "Theorem Three dot One, Proposition Three dot Six and Section Five dot Three supply the cut join and minimality conventions.",
+      "hypotheses": "An irredundant member must consist of atoms below the selected face and must itself generate that face.",
+      "nonvacuity": "A singleton generates its own vertex, and opposite orderings inside the blocks provide irredundant pairs at positive rank.",
+      "quantifiers": "Every finite atom set is tested for generation, and the irredundancy condition ranges over every strict subset of that set.",
+      "scope_and_credit": "Rossi defines irredundancy by strict subfamilies. The frozen proposition applies his definition to each member of a cover.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family covers the bottom atom set. A vertex and an edge each admit a one-member cover.",
+      "clause": "covering-families",
+      "conclusion": "Membership in the union is precisely membership in the full atom set, since coverage gives one inclusion and member containment gives the other.",
+      "definitions": "A cover is a finite family of irredundant generating sets. Its cost is the number of distinct members in the family.",
+      "dependencies": "Section Ten dot Three, item four, supplies the covering question. Proposition Four dot Two and Corollary Four dot Three support the coverage and low-rank checks.",
+      "hypotheses": "Each member generates the same selected face and lies inside its atom set. Overlaps among members are permitted.",
+      "nonvacuity": "For any atom at positive rank, reverse its ordering separately inside each block to obtain a partner with the same common cuts as the face.",
+      "quantifiers": "For each face, every member of the candidate family is tested and every atom below the face must belong to some member.",
+      "scope_and_credit": "This is Rossi’s second question in item four. Its count is over a family of generating sets, distinct from the first question’s count of atoms in a single set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the bottom the sole retained subcollection is empty, and its empty subset passes both tests to give count one.",
+      "clause": "generator-count",
+      "conclusion": "The deletion test is equivalent to inclusion minimality. A strict subset with the same join would lie inside a single erasure with that same join by monotonicity.",
+      "definitions": "The counted subsets have the prescribed join and lose that join after each single erasure.",
+      "dependencies": "The cut join rule supplies generation and the lattice order gives the monotonicity used to compare deletion with all strict subsets.",
+      "hypotheses": "The candidate lies in the retained atom set. The test uses cuts for a nonempty candidate and the bottom for an empty one.",
+      "nonvacuity": "At a vertex the singleton is counted for the full retained atom set. At positive rank reversing the order inside every block gives a generating pair.",
+      "quantifiers": "For each subset of the atoms below the face, the count ranges over its entire powerset and checks every atom in each candidate.",
+      "scope_and_credit": "The deletion test expresses Rossi’s minimality. Counting the qualifying subsets of every retained atom set is part of the registration’s explicit evaluation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero gives one empty tuple before the union test. It covers exactly the bottom atom set, in agreement with zeroth powers equal to one.",
+      "clause": "signed-cover-count",
+      "conclusion": "Inclusion and exclusion gives weight one to a tuple whose union is the full atom set and weight zero to every other tuple.",
+      "definitions": "The generator count to that length counts ordered tuples inside the retained atom set. Its sign is negative one raised to the number of omitted atoms.",
+      "dependencies": "The deletion count identifies the allowed tuple entries. The integer sign and powerset sum implement finite inclusion and exclusion.",
+      "hypotheses": "Retained sets are subsets of the atom set, so the subtraction in the sign exponent gives the ordinary nonnegative difference of cardinalities.",
+      "nonvacuity": "A tuple of length one covers a vertex or an edge. On any nonbottom face the signed count is zero at length zero.",
+      "quantifiers": "For each nonnegative tuple length the sum ranges over every subset of the full atom set, including the empty subset and the full set.",
+      "scope_and_credit": "The signed count is the registration’s evaluation of Rossi’s covering question. Its use of order and repetitions belongs to the counting argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom has an empty cover and an empty sum. A vertex and an edge have least cover size one, and the endpoint equal to the atom count needs no summand.",
+      "clause": "least-cover-number",
+      "conclusion": "Deduplicating a covering tuple gives a family of no larger size. After the positive minimum is attained, repeating a member fills any longer tuple. The count therefore vanishes exactly at lengths strictly below the minimum.",
+      "definitions": "The summand is one exactly when the signed tuple count vanishes. Leastness asserts both attainment by a finite family and a lower bound for every such family.",
+      "dependencies": "The cut tests identify irredundant generators, the signed sum detects covering tuples, and Proposition Four dot Two supplies the within-block reversal argument for coverage.",
+      "hypotheses": "A nonbottom face can be covered with at most one generating set per atom, by the singleton case or by a blockwise reversal pair containing the chosen atom.",
+      "nonvacuity": "The proposition asserts the exhibited count is attained as well as least. The bound by the atom count ensures the finite sum includes every smaller unattainable length.",
+      "quantifiers": "For each admissible face the sum runs over natural lengths strictly less than its atom count and is compared with every attainable family size.",
+      "scope_and_credit": "The exact finite sum is the registration’s formulation. Rossi posed the minimum-cover question and gave the lattice facts used to interpret its objects.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6a5219258bd9c2d5a55c2bb4f6ca2551ad3b949a2a2c97c8730c90a1487fdb4",
+  "repository": "lean4human/L4H-20261211-180309-6C2B-RossiIrredundantAtomCoverNumber",
+  "reviewer_operation": "site-review-Wexk1dzCPcdVLqKDBW5ibMqGNRg5wjP6VBX5ojfHggM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target include the standing label range, all admissible faces, permutation atoms, the cut join and its empty case, inclusion minimality, and coverage of all atoms by sets generating the chosen face. The displayed expression is an independently specified finite value, and the final clause requires both its attainment and its minimality. This accounts for the complete second question in item four and includes the boundary cases determined by the paper.",
+  "source_digest": "237be9e005481f00b8840427e73ad7c8156c35dcded775ce73f3d701f1a3088a",
+  "target_id": "proposition"
+}
