@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-180309-6C2B-RossiIrredundantAtomCoverNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each face $x$ of the type A permutohedron, determine the least number of inclusion-minimal sets of atoms generating $x$ whose union is $\\operatorname{At}(x)$. The covering sets may overlap. The empty family covers the empty set.\n\nFor each $T\\subseteq\\operatorname{At}(x)$, compute $g_x(T)$ by counting the subsets $A\\subseteq T$ that pass two tests. The join of $A$ is $x$, and deleting any single atom from $A$ changes that join. These tests use the intersection of the permutation cut sets for a nonempty $A$ and the bottom element for an empty $A$. Put $s=|\\operatorname{At}(x)|$. For $k\\ge 0$, set\n$$\nW_x(k)=\\sum_{T\\subseteq\\operatorname{At}(x)}(-1)^{s-|T|}g_x(T)^k .\n$$\nEstablish that the requested least number is\n$$\n\\sum_{k=0}^{s-1}\\mathbf{1}_{\\{W_x(k)=0\\}} .\n$$\nThe sum is empty when $s=0$, and a zeroth power is one.",
+          "title": "Minimum covers by irredundant atom generators of permutohedron faces",
+          "value": "Determines for every face how many irredundant generating sets are required to cover its atoms, using a finite sum evaluated from the cuts of its permutations."
+        },
+        "zh": {
+          "statement": "对 A 型置换多面体的每个面 $x$，求最少需要多少个按包含关系极小的原子生成集，才能使这些集合的并集等于 $\\operatorname{At}(x)$。覆盖所用的生成集可以相交。空集族覆盖空集。\n\n对每个 $T\\subseteq\\operatorname{At}(x)$，将满足下列两个条件的子集 $A\\subseteq T$ 的个数记为 $g_x(T)$。集合 $A$ 的格并等于 $x$，并且从 $A$ 中删去任一原子都会改变格并。检验格并时，对非空的 $A$ 取排列切集的交，对空的 $A$ 取底元。记 $s=|\\operatorname{At}(x)|$。对 $k\\ge 0$，令\n$$\nW_x(k)=\\sum_{T\\subseteq\\operatorname{At}(x)}(-1)^{s-|T|}g_x(T)^k .\n$$\n证明所求的最少个数为\n$$\n\\sum_{k=0}^{s-1}\\mathbf{1}_{\\{W_x(k)=0\\}} .\n$$\n当 $s=0$ 时上式为空和。零次幂取一。",
+          "title": "置换多面体各面下方原子的最少不可约生成集覆盖",
+          "value": "用面下方各排列的切集计算有限和，确定覆盖每个面下方全体原子所需的最少不可约生成集数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giovanni Rossi"
+        ],
+        "locator": "Page twenty-six, Section Ten dot Three, item four, second question.",
+        "path": "README.md",
+        "prior_credit": "Giovanni Rossi posed the covering question and defined irredundant sets of atoms generating a face.",
+        "revision": "cf888408ffe62180061070390ea484c1ee0a4741",
+        "sha256": "237be9e005481f00b8840427e73ad7c8156c35dcded775ce73f3d701f1a3088a"
+      },
+      "state": "preparing",
+      "target_digest": "51a470cce90297340825eed1f14c101aec386eb940b119246de83861aa7e346c"
+    }
+  }
 }
